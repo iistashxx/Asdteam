@@ -1,254 +1,1192 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASD Team</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASD Team — Комьюнити консольных приложений</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap');
-        
+        /* ────────── RESET & BASE ────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         :root {
-            --accent: 234 179 8;
-        }
-        
-        .tail-container {
-            font-family: 'Inter', system_ui, sans-serif;
-        }
-        
-        .logo-font {
-            font-family: 'Space Grotesk', sans-serif;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: rgba(0, 0, 0, 0.25);
+            --text-primary: #f0f4ff;
+            --text-secondary: rgba(240, 244, 255, 0.7);
+            --accent-1: #6e7bff;
+            --accent-2: #a78bfa;
+            --accent-3: #f472b6;
+            --gradient-main: linear-gradient(135deg, #0b0e1a 0%, #1a1040 40%, #0d1b2a 80%, #0b0e1a 100%);
+            --radius: 20px;
+            --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        .hero {
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gradient-main);
+            background-attachment: fixed;
+            color: var(--text-primary);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-            overflow: hidden;
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        .asd-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 520px;
-            height: 210px;
-            z-index: 20;
-            pointer-events: none;
-        }
-
-        .asd-logo svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .particle-container {
-            position: absolute;
+        /* ────────── ANIMATED BG BLOBS (Liquid Glass) ────────── */
+        .bg-blobs {
+            position: fixed;
             inset: 0;
+            z-index: 0;
             pointer-events: none;
             overflow: hidden;
-            z-index: 10;
         }
 
-        .particle {
+        .bg-blobs .blob {
             position: absolute;
-            background: rgb(234 179 8);
             border-radius: 50%;
-            pointer-events: none;
-            animation: floatParticle 18s linear infinite;
-            opacity: 0.18;
-            box-shadow: 0 0 16px rgb(234 179 8);
+            filter: blur(80px);
+            opacity: 0.35;
+            will-change: transform, opacity;
+            animation: liquidFloat 18s ease-in-out infinite alternate;
         }
 
-        @keyframes floatParticle {
-            0% { transform: translateY(100vh) rotate(0deg); }
-            100% { transform: translateY(-100vh) rotate(360deg); }
+        .bg-blobs .blob:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(110, 123, 255, 0.5), rgba(167, 139, 250, 0.2));
+            top: -10%;
+            left: -8%;
+            animation-duration: 22s;
         }
 
-        .nav-link {
-            position: relative;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: rgb(234 179 8);
-            transition: all 0.3s ease;
-        }
-        
-        .nav-link:hover:after {
-            width: 100%;
+        .bg-blobs .blob:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.4), rgba(167, 139, 250, 0.15));
+            bottom: -5%;
+            right: -5%;
+            animation-duration: 26s;
+            animation-delay: -4s;
         }
 
-        .glass {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        .bg-blobs .blob:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(110, 123, 255, 0.3), rgba(244, 114, 182, 0.15));
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-duration: 20s;
+            animation-delay: -8s;
         }
 
-        .section {
-            scroll-margin-top: 80px;
+        .bg-blobs .blob:nth-child(4) {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.35), rgba(110, 123, 255, 0.1));
+            top: 70%;
+            left: 10%;
+            animation-duration: 24s;
+            animation-delay: -2s;
         }
-    </style>
-</head>
-<body class="tail-container bg-zinc-950 text-white overflow-x-hidden">
 
-    <!-- NAV -->
-    <nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5">
-        <div class="max-w-screen-2xl mx-auto px-8 flex items-center justify-between">
-            <div class="flex items-center gap-x-3">
-                <div class="w-9 h-9 rounded-2xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-bold text-3xl leading-none logo-font">A</div>
-                <div>
-                    <span class="logo-font text-3xl font-semibold tracking-tighter">ASD</span>
-                    <span class="logo-font text-3xl font-semibold tracking-tighter text-yellow-400">Team</span>
-                </div>
-            </div>
-            
-            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
-                <a href="#" class="nav-link text-zinc-300 hover:text-white">Discord</a>
-            </div>
-            
-            <div class="flex items-center gap-x-6">
-                <a href="https://discord.gg/asdteam" target="_blank"
-                   class="flex items-center gap-x-2 bg-zinc-900 hover:bg-yellow-400 hover:text-zinc-950 transition-all px-6 py-3 rounded-3xl text-sm font-semibold border border-yellow-400">
-                    <i class="fab fa-discord text-lg"></i>
-                    <span>Discord</span>
-                </a>
-            </div>
-        </div>
-    </nav>
+        .bg-blobs .blob:nth-child(5) {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.25), rgba(167, 139, 250, 0.1));
+            top: 10%;
+            right: 5%;
+            animation-duration: 28s;
+            animation-delay: -6s;
+        }
 
-    <!-- HERO -->
-    <header class="hero">
-        <!-- PARTICLES BACKGROUND -->
-        <div class="particle-container" id="particles"></div>
-
-        <!-- CENTERED ANIMATED ASD LOGO -->
-        <div class="asd-logo">
-            <svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg">
-                <!-- Glow circle -->
-                <circle cx="260" cy="105" r="195" fill="none" stroke="#eab308" stroke-width="12" opacity="0.08"/>
-                
-                <!-- Main big "A" -->
-                <text x="260" y="110" text-anchor="middle" 
-                      class="text-[240px] font-black tracking-[-12px] fill-transparent" 
-                      stroke="#eab308" stroke-width="8">
-                    A
-                </text>
-                
-                <!-- "SD" in same style -->
-                <text x="260" y="110" text-anchor="middle" 
-                      class="text-[240px] font-black tracking-[-12px] fill-transparent" 
-                      stroke="#eab308" stroke-width="8">
-                    SD
-                </text>
-                
-                <!-- TEAM TEXT BELOW -->
-                <text x="260" y="185" text-anchor="middle" 
-                      class="text-[42px] font-semibold tracking-[8px] fill-white opacity-70">
-                    TEAM
-                </text>
-            </svg>
-        </div>
-
-        <!-- SHORT TAGLINE -->
-        <div class="absolute bottom-28 left-1/2 -translate-x-1/2 text-center z-20">
-            <div class="inline-flex items-center gap-x-2 bg-white/5 border border-yellow-400/30 rounded-3xl px-6 py-3 text-xs font-mono mb-6">
-                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                LIVE • 12 июля 2026
-            </div>
-            
-            <div class="text-6xl font-bold tracking-tighter logo-font text-center">
-                ASD<br><span class="text-yellow-400">TEAM</span>
-            </div>
-            
-            <div class="mt-4 text-2xl text-zinc-400 max-w-md mx-auto">
-                Windows App Community
-            </div>
-        </div>
-
-        <!-- DISCORD BUTTON AT THE VERY BOTTOM -->
-        <a href="https://discord.gg/asdteam" target="_blank"
-           class="absolute bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-x-4 bg-white text-zinc-950 hover:bg-yellow-400 transition-all px-10 py-6 rounded-3xl text-lg font-semibold shadow-2xl z-20">
-            <i class="fab fa-discord text-3xl"></i>
-            <span>Присоединиться в Discord</span>
-        </a>
-
-        <!-- SCROLL INDICATOR -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center z-20">
-            <div class="text-xs tracking-[4px] font-mono text-yellow-400 mb-3">ПРОКРУТИТЕ ДЛЯ БОЛЬШЕГО</div>
-            <div class="w-px h-12 bg-gradient-to-b from-transparent via-yellow-400 to-transparent"></div>
-        </div>
-    </header>
-
-    <!-- SHORT ABOUT (kept minimal) -->
-    <section class="py-24 bg-zinc-900">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <div class="grid lg:grid-cols-12 gap-16 items-center">
-                <div class="lg:col-span-7">
-                    <div class="sticky top-28">
-                        <div class="inline-block px-6 py-2 bg-yellow-400/10 text-yellow-400 text-xs font-medium tracking-widest rounded-3xl">О НАС</div>
-                        <h2 class="text-6xl font-semibold leading-none mt-6 mb-8">Комьюнити консольных приложений</h2>
-                        <div class="text-xl text-zinc-400 max-w-lg">
-                            Здесь рождаются приложения, которые запускаются за секунду и работают в 60 FPS.
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-5 glass rounded-3xl p-10">
-                    <div class="text-6xl font-light text-yellow-400">Мы создаём пространство,<br>где код летает.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        function createParticles() {
-            const container = document.getElementById('particles');
-            for (let i = 0; i < 120; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                const size = Math.random() * 6 + 2;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                
-                particle.style.left = `${Math.random() * 100}vw`;
-                particle.style.top = `-50px`;
-                
-                particle.style.animationDuration = `${Math.random() * 25 + 16}s`;
-                particle.style.animationDelay = `-${Math.random() * 25}s`;
-                
-                container.appendChild(particle);
+        @keyframes liquidFloat {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(40px, -60px) scale(1.1) rotate(5deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-30px, 50px) scale(0.9) rotate(-3deg);
+                opacity: 0.35;
+            }
+            75% {
+                transform: translate(60px, 30px) scale(1.05) rotate(4deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate(-20px, -40px) scale(0.95) rotate(-2deg);
+                opacity: 0.3;
             }
         }
 
-        function init() {
-            createParticles();
-            
-            // Navbar scroll
-            window.addEventListener('scroll', () => {
-                const nav = document.getElementById('nav');
-                if (window.scrollY > 100) {
-                    nav.classList.add('nav-scrolled');
-                } else {
-                    nav.classList.remove('nav-scrolled');
+        /* ────────── GLASS CARD ────────── */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px) saturate(1.4);
+            -webkit-backdrop-filter: blur(18px) saturate(1.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .glass:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* ────────── LAYOUT ────────── */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* ────────── HEADER / NAV ────────── */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(110, 123, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #fff !important;
+            font-weight: 600;
+            transition: transform var(--transition), box-shadow var(--transition);
+            box-shadow: 0 4px 20px rgba(110, 123, 255, 0.25);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 32px rgba(110, 123, 255, 0.4);
+        }
+
+        /* ────────── HERO ────────── */
+        .hero {
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(110, 123, 255, 0.15);
+            border: 1px solid rgba(110, 123, 255, 0.2);
+            border-radius: 40px;
+            padding: 6px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-2);
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 60px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform var(--transition), box-shadow var(--transition);
+            box-shadow: 0 8px 32px rgba(110, 123, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(110, 123, 255, 0.45);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform var(--transition), background var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-3px);
+        }
+
+        /* ────────── SECTION TITLES ────────── */
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* ────────── CARDS GRID ────────── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px) saturate(1.3);
+            -webkit-backdrop-filter: blur(14px) saturate(1.3);
+            border: 1px solid var(--glass-border);
+            transition: transform var(--transition), box-shadow var(--transition);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .card .icon {
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .card .tag {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-2);
+            background: rgba(167, 139, 250, 0.12);
+            padding: 4px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        /* ────────── GLASS DIVIDER ────────── */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+            margin: 20px 0 50px;
+        }
+
+        /* ────────── FEATURE WITH IMAGE (text + visual) ────────── */
+        .feature-row {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .feature-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1 1 45%;
+        }
+
+        .feature-text h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .feature-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .feature-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-text ul li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+        }
+
+        .feature-text ul li::before {
+            content: '◆';
+            color: var(--accent-2);
+            font-size: 0.7rem;
+        }
+
+        .feature-visual {
+            flex: 1 1 40%;
+            min-width: 260px;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .feature-visual .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 20px 18px;
+            text-align: left;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #c4b5fd;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            line-height: 1.7;
+        }
+
+        .feature-visual .code-block .hl {
+            color: #f472b6;
+        }
+        .feature-visual .code-block .hl2 {
+            color: #6ee7b7;
+        }
+        .feature-visual .code-block .hl3 {
+            color: #fcd34d;
+        }
+
+        /* ────────── TEAM ────────── */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 28px 16px;
+            border-radius: var(--radius);
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-card .avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(110, 123, 255, 0.25);
+        }
+
+        .team-card h4 {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .team-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ────────── FAQ ────────── */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px 24px;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-item .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .faq-item .question .arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+            color: var(--accent-2);
+        }
+
+        .faq-item.open .question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-item .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: var(--text-secondary);
+            padding-top: 0;
+        }
+
+        .faq-item.open .answer {
+            max-height: 300px;
+            padding-top: 14px;
+        }
+
+        /* ────────── FOOTER ────────── */
+        .footer {
+            margin-top: 40px;
+            padding: 32px 0 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        .footer a:hover {
+            color: #fff;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        /* ────────── RESPONSIVE ────────── */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .feature-row {
+                flex-direction: column !important;
+            }
+
+            .feature-text,
+            .feature-visual {
+                flex: 1 1 100%;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 12px 28px;
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: 24px 18px;
+            }
+        }
+
+        /* ────────── SCROLLBAR ────────── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent-1), var(--accent-3));
+            border-radius: 10px;
+        }
+
+        /* ────────── UTILITY ────────── */
+        .text-center {
+            text-align: center;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        .glow-text {
+            text-shadow: 0 0 40px rgba(110, 123, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ====== LIQUID GLASS BG ====== -->
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- ====== MAIN ====== -->
+    <div class="container">
+
+        <!-- ====== NAVBAR ====== -->
+        <header class="navbar">
+            <a href="#" class="logo">
+                <span class="logo-icon">⌨</span>
+                <span>ASD Team</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#apps">Приложения</a></li>
+                <li><a href="#start">Старт</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#join" class="nav-cta">Вступить</a></li>
+            </ul>
+        </header>
+
+        <!-- ====== HERO ====== -->
+        <section class="hero">
+            <div class="hero-badge">✦ COMMUNITY SINCE 2024</div>
+            <h1 class="glow-text">Консольные приложения<br/>для ПК — <span style="background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">новый уровень</span></h1>
+            <p>
+                ASD Team — сообщество разработчиков и энтузиастов, которые создают,
+                изучают и делятся опытом в мире консольных приложений на Windows, Linux и macOS.
+            </p>
+            <div class="hero-actions">
+                <a href="#start" class="btn-primary">🚀 Начать изучение</a>
+                <a href="#about" class="btn-secondary">Узнать больше</a>
+            </div>
+        </section>
+
+        <!-- ====== ABOUT ====== -->
+        <section id="about">
+            <div class="text-center">
+                <h2 class="section-title">Что такое ASD Team?</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+                    Мы — комьюнити, которое объединяет разработчиков, системных администраторов
+                    и всех, кто хочет освоить искусство создания консольных инструментов.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <span class="icon">🧩</span>
+                    <h3>Сообщество единомышленников</h3>
+                    <p>
+                        Более 2 000 участников обсуждают архитектуру, оптимизацию и дизайн
+                        консольных приложений. Мы проводим ежемесячные хакатоны и code‑ревью.
+                    </p>
+                    <span class="tag">#community</span>
+                </div>
+                <div class="card">
+                    <span class="icon">📚</span>
+                    <h3>Образование и гайды</h3>
+                    <p>
+                        Подробные статьи, видео‑уроки и живые стримы по C++, Rust, Python,
+                        Go, а также по фреймворкам для терминала.
+                    </p>
+                    <span class="tag">#learning</span>
+                </div>
+                <div class="card">
+                    <span class="icon">⚡</span>
+                    <h3>Open Source проекты</h3>
+                    <p>
+                        Мы разрабатываем и поддерживаем более 20 open‑source утилит:
+                        менеджеры паролей, мониторинг системы, генераторы отчётов и многое другое.
+                    </p>
+                    <span class="tag">#opensource</span>
+                </div>
+                <div class="card">
+                    <span class="icon">🎯</span>
+                    <h3>Карьерный трек</h3>
+                    <p>
+                        Помогаем участникам находить стажировки и работу в компаниях,
+                        которые ценят экспертизу в консольной разработке.
+                    </p>
+                    <span class="tag">#career</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ====== WHAT ARE CONSOLE APPS ====== -->
+        <section id="apps">
+            <div class="text-center">
+                <h2 class="section-title">Что такое консольные приложения?</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+                    Программы, которые работают в интерфейсе командной строки (CLI) — без графической оболочки.
+                    Это основа автоматизации, DevOps и системного программирования.
+                </p>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-text">
+                    <h2>Мощь и контроль</h2>
+                    <p>
+                        Консольные приложения дают полный контроль над системой. Они потребляют
+                        меньше ресурсов, работают быстрее и идеально подходят для серверов,
+                        автоматизации и встраиваемых систем.
+                    </p>
+                    <ul>
+                        <li>Минимальное потребление памяти и CPU</li>
+                        <li>Легкость в удалённом управлении (SSH)</li>
+                        <li>Скриптуемость и интеграция с пайплайнами</li>
+                        <li>Надёжность и предсказуемость</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="code-block">
+                        <span class="hl3">$</span> ./asd-monitor --cpu --memory<br/>
+                        <span class="hl">CPU:</span> 12% &nbsp; <span class="hl2">███████░░░░</span><br/>
+                        <span class="hl">MEM:</span> 3.2/8.0 GB &nbsp; <span class="hl2">███████░░░░</span><br/>
+                        <span class="hl">DISK:</span> 42% &nbsp; <span class="hl2">█████████░░</span><br/>
+                        <span class="hl3">✓</span> Все системы работают штатно.
+                    </div>
+                    <p style="margin-top:16px;font-size:0.85rem;color:var(--text-secondary);">
+                        Пример вывода консольного мониторинга
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">🖥️</span>
+                    <h3>Системные утилиты</h3>
+                    <p>Мониторинг процессов, управление файлами, логирование, диагностика сети.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🤖</span>
+                    <h3>Автоматизация</h3>
+                    <p>Сборка проектов, деплой, резервное копирование, CI/CD пайплайны.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">📊</span>
+                    <h3>Аналитика данных</h3>
+                    <p>Обработка логов, парсинг, генерация отчётов в терминале.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ====== GETTING STARTED ====== -->
+        <section id="start">
+            <div class="text-center">
+                <h2 class="section-title">Как начать?</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+                    Сделайте первый шаг в мир консольной разработки вместе с ASD Team.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <span class="icon">📖</span>
+                    <h3>1. Освойте основы</h3>
+                    <p>
+                        Изучите базовые команды терминала, работу с файловой системой,
+                        переменные окружения и стандартные потоки ввода/вывода.
+                    </p>
+                    <span class="tag">#basics</span>
+                </div>
+                <div class="card">
+                    <span class="icon">🛠️</span>
+                    <h3>2. Выберите язык</h3>
+                    <p>
+                        Мы рекомендуем начать с Python (простота) или C++/Rust (производительность).
+                        В нашем комьюнити есть гайды для каждого уровня.
+                    </p>
+                    <span class="tag">#languages</span>
+                </div>
+                <div class="card">
+                    <span class="icon">🧪</span>
+                    <h3>3. Напишите свой первый CLI</h3>
+                    <p>
+                        Создайте утилиту, которая решает вашу повседневную задачу.
+                        Например, парсер логов или органайзер файлов.
+                    </p>
+                    <span class="tag">#practice</span>
+                </div>
+                <div class="card">
+                    <span class="icon">🤝</span>
+                    <h3>4. Присоединяйтесь к нам</h3>
+                    <p>
+                        Вступайте в наш Discord, участвуйте в воркшопах, делитесь своим кодом
+                        и получайте фидбек от опытных разработчиков.
+                    </p>
+                    <span class="tag">#community</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ====== COMMUNITY PROJECTS ====== -->
+        <section>
+            <div class="text-center">
+                <h2 class="section-title">Проекты комьюнити</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+                    Инструменты, которые мы создали вместе. Каждый проект — открыт для контрибуции.
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">🔐</span>
+                    <h3>ASD‑Pass</h3>
+                    <p>Менеджер паролей в терминале с шифрованием и автодополнением.</p>
+                    <span class="tag">#rust</span>
+                </div>
+                <div class="card">
+                    <span class="icon">📈</span>
+                    <h3>SysMon</h3>
+                    <p>Интерактивный мониторинг системы с графиками в ASCII‑графике.</p>
+                    <span class="tag">#python</span>
+                </div>
+                <div class="card">
+                    <span class="icon">📁</span>
+                    <h3>CleanerCLI</h3>
+                    <p>Умная очистка временных файлов и кэша с кастомными правилами.</p>
+                    <span class="tag">#go</span>
+                </div>
+                <div class="card">
+                    <span class="icon">🌐</span>
+                    <h3>NetPing</h3>
+                    <p>Расширенный пингер с историей и экспортом в CSV.</p>
+                    <span class="tag">#cpp</span>
+                </div>
+                <div class="card">
+                    <span class="icon">📦</span>
+                    <h3>PkgTrack</h3>
+                    <p>Отслеживание обновлений пакетов в нескольких менеджерах сразу.</p>
+                    <span class="tag">#bash</span>
+                </div>
+                <div class="card">
+                    <span class="icon">🧠</span>
+                    <h3>LearnCLI</h3>
+                    <p>Интерактивный тренажёр для изучения команд терминала.</p>
+                    <span class="tag">#python</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ====== TEAM ====== -->
+        <section id="team">
+            <div class="text-center">
+                <h2 class="section-title">Кто мы</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+                    Сердце ASD Team — это люди. Мы — разработчики, инженеры и менторы из разных стран.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar">А</div>
+                    <h4>Алексей</h4>
+                    <p>Основатель, Rust‑разработчик</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">М</div>
+                    <h4>Мария</h4>
+                    <p>Техлид, C++ / Python</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">Д</div>
+                    <h4>Дмитрий</h4>
+                    <p>DevOps, Go / Bash</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">Е</div>
+                    <h4>Екатерина</h4>
+                    <p>UI/UX в CLI, дизайнер</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">И</div>
+                    <h4>Иван</h4>
+                    <p>Ментор, Python / C</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">О</div>
+                    <h4>Ольга</h4>
+                    <p>Документация, технический писатель</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- ====== FAQ ====== -->
+        <section id="faq">
+            <div class="text-center">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+                    Ответы на самые популярные вопросы о комьюнити и консольных приложениях.
+                </p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <div class="question">
+                        <span>Нужен ли опыт для вступления?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="answer">
+                        Нет! ASD Team открыта для всех. У нас есть треки для начинающих, среднего уровня и экспертов. Главное — желание учиться.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="question">
+                        <span>Какие языки программирования мы используем?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="answer">
+                        Основные: Rust, C++, Python, Go, Bash. Также есть проекты на C#, JavaScript (Node.js) и Lua.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="question">
+                        <span>Как присоединиться к проектам?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="answer">
+                        Зарегистрируйтесь на нашем форуме, зайдите в Discord и выберите интересующий проект. Все репозитории открыты на GitHub.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="question">
+                        <span>Есть ли менторская программа?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="answer">
+                        Да, мы предлагаем менторство для новичков. Опытные разработчики помогают с архитектурой, код‑ревью и карьерным ростом.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="question">
+                        <span>Проводятся ли мероприятия?</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="answer">
+                        Ежемесячные онлайн‑митапы, хакатоны, воркшопы и code‑спринты. Все анонсы публикуются в нашем Telegram‑канале.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== JOIN CTA ====== -->
+        <section id="join" class="text-center" style="padding: 40px 0 20px;">
+            <div class="glass" style="padding: 48px 32px; max-width: 720px; margin: 0 auto;">
+                <h2 style="font-size:1.8rem;font-weight:700;margin-bottom:12px;">
+                    Стань частью ASD Team
+                </h2>
+                <p style="color:var(--text-secondary);margin-bottom:24px;font-size:1.05rem;">
+                    Присоединяйся к сообществу, создавай крутые консольные инструменты и прокачивай навыки.
+                </p>
+                <a href="#" class="btn-primary" style="display:inline-block;">👉 Вступить в комьюнити</a>
+                <p style="margin-top:16px;font-size:0.8rem;color:var(--text-secondary);">
+                    ✦ Discord · GitHub · Telegram · YouTube
+                </p>
+            </div>
+        </section>
+
+        <!-- ====== FOOTER ====== -->
+        <footer class="footer">
+            <span>© 2026 ASD Team — консольное комьюнити</span>
+            <div class="footer-links">
+                <a href="#">GitHub</a>
+                <a href="#">Discord</a>
+                <a href="#">Telegram</a>
+                <a href="#">YouTube</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ====== JS ====== -->
+    <script>
+        // ── FAQ Accordion ──
+        document.querySelectorAll('.faq-item').forEach((item) => {
+            const question = item.querySelector('.question');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                // close all others
+                document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+                if (!isOpen) {
+                    item.classList.add('open');
                 }
             });
-        }
-        
-        window.onload = init;
+        });
+
+        // ── Smooth nav link scroll ──
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ── Intersection Observer for cards (subtle reveal) ──
+        const cards = document.querySelectorAll('.card, .team-card, .feature-row, .faq-item');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        cards.forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            observer.observe(el);
+        });
+
+        // ── Also reveal hero on load ──
+        window.addEventListener('load', () => {
+            document.querySelector('.hero').style.opacity = '1';
+            document.querySelector('.hero').style.transform = 'translateY(0)';
+        });
+        document.querySelector('.hero').style.opacity = '0';
+        document.querySelector('.hero').style.transform = 'translateY(20px)';
+        document.querySelector('.hero').style.transition = 'opacity 0.9s ease, transform 0.9s ease';
     </script>
+
 </body>
 </html>
